@@ -10,6 +10,12 @@ export type TargetSiteId =
   | 'folate'
   | 'membrane';
 
+export type ResistanceVisualMode =
+  | 'efflux'
+  | 'beta_lactamase'
+  | 'porin_loss'
+  | 'target_mutation';
+
 export interface Pathogen {
   id: string;
   name: string;
@@ -29,6 +35,8 @@ export interface Antibiotic {
   targetLabel: string;
   mechanism: string;
   resistanceMechanisms: string[];
+  defaultResistanceVisual: ResistanceVisualMode;
+  eucastBreakpoint: string;
   clinicalPearls: string;
   adverseEffects: string;
   route: string;
@@ -50,4 +58,44 @@ export interface EmpiricSyndrome {
   likelyPathogens: string[];
   firstLineAntibiotics: string[];
   note: string;
+}
+
+export interface ResistanceGene {
+  gene: string;
+  mechanism: string;
+  visualMode: ResistanceVisualMode;
+  organisms: string;
+  drugsKnockedOut: string;
+  drugsStillActive: string;
+}
+
+export interface AntifungalAgent {
+  id: string;
+  name: string;
+  drugClass: string;
+  target: string;
+  mechanism: string;
+  spectrum: Record<string, CoverageLevel>;
+  pearls: string;
+  toxicity: string;
+}
+
+export interface AntiviralAgent {
+  id: string;
+  name: string;
+  drugClass: string;
+  viruses: string;
+  target: string;
+  mechanism: string;
+  resistance: string;
+  pearls: string;
+}
+
+export interface QuizQuestion {
+  id: string;
+  vignette: string;
+  options: string[];
+  correctIndex: number;
+  explanation: string;
+  relatedDrugId: string;
 }

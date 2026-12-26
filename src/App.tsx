@@ -2,6 +2,16 @@ import { useEffect, useState } from 'react';
 import { ExplorerPage, type ExplorerTab } from './components/ExplorerPage';
 import { LandingPage } from './components/LandingPage';
 
+const VALID_TABS: ExplorerTab[] = [
+  'antibiotic',
+  'pathogen',
+  'matrix',
+  'antibiogram',
+  'combos',
+  'fungi',
+  'quiz',
+];
+
 interface RouteState {
   view: 'landing' | 'explorer';
   tab?: ExplorerTab;
@@ -16,9 +26,9 @@ function parseHash(): RouteState {
     const qIdx = hash.indexOf('?');
     if (qIdx !== -1) {
       const params = new URLSearchParams(hash.slice(qIdx + 1));
-      const tabParam = params.get('tab');
+      const tabParam = params.get('tab') as ExplorerTab | null;
       const tab: ExplorerTab =
-        tabParam === 'pathogen' || tabParam === 'matrix' ? tabParam : 'antibiotic';
+        tabParam && VALID_TABS.includes(tabParam) ? tabParam : 'antibiotic';
       return {
         view: 'explorer',
         tab,
