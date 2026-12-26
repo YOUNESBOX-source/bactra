@@ -1,0 +1,1 @@
+{"root":["./src/App.tsx","./src/main.tsx","./src/vite-env.d.ts","./src/components/BacterialCell2D.tsx","./src/components/BacterialCell3D.tsx","./src/components/BactraLogo.tsx","./src/components/ExplorerPage.tsx","./src/components/LandingPage.tsx","./src/data/antibiotics.ts","./src/types/microbiology.ts"],"version":"5.9.3"}
